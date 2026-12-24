@@ -237,7 +237,7 @@ const idb=(()=>{let p;
 })();
 const pd=s=>{const[a,b,c]=s.split('/');return new Date(+c,b-1,+a)};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<em>$2</em>').replace(REF,(m,b)=>`<span class="ref" role="button" data-b="${ALIAS[b]}" data-s="${m.slice(b.length).replace(/^\.? ?/,'')}">${m}</span>`);
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<em>$2</em>').replace(/(^|[\s(])_([^_\n]+)_(?![\wÀ-ú])/g,'$1<em>$2</em>').replace(REF,(m,b)=>`<span class="ref" role="button" data-b="${ALIAS[b]}" data-s="${m.slice(b.length).replace(/^\.? ?/,'')}">${m}</span>`);
 function render(md,wi,di){
   let qi=0,pi=0;
   return md.split(/\n\s*\n/).map(b=>{b=b.trim();if(!b)return'';
@@ -259,9 +259,10 @@ function draw(){
   $('wt').textContent='Lição '+w.n+' — '+w.title;
   const t=new Date();t.setHours(0,0,0,0);
   const ti=Math.floor((t-pd(w.start))/864e5);
-  $('tabs').innerHTML=[...w.days,0].map((_,i)=>`<button class="tab${i==Dy?' on':''}${(i==7?S.qz[qid(W)]:S.read[W+'-'+i])?' done':''}${i==ti?' today':''}" data-d="${i}">${i==7?'Quiz':DAYS[i].slice(0,3)}<b>${i==7?'🏆':addDay(w.start,i)}</b></button>`).join('');
+  $('tabs').innerHTML=[...w.days,0,...(w.prof?[0]:[])].map((_,i)=>`<button class="tab${i==Dy?' on':''}${(i==7?S.qz[qid(W)]:S.read[W+'-'+i])?' done':''}${i==ti&&i<7?' today':''}" data-d="${i}">${i==8?'Prof.':i==7?'Quiz':DAYS[i].slice(0,3)}<b>${i==8?'🎓':i==7?'🏆':addDay(w.start,i)}</b></button>`).join('');
   $('pb').style.width=(weekRead(W)/7*100)+'%';
   if(Dy==7)return renderQuiz();
+  if(Dy==8){if(w.prof)return renderProf();Dy=0;return draw()}
   const words=d.md.split(/\s+/).length,min=Math.max(1,Math.round(words/170));
   const done=!!S.read[W+'-'+Dy];
   $('app').innerHTML=`${hero(W,Dy)}<div class="meta"><span class="chip">${DAYS[Dy]} · ${addDay(w.start,Dy,1)}</span><span class="chip">≈ ${min} min de leitura</span><span class="chip">${weekRead(W)}/7 dias estudados</span></div>
@@ -269,6 +270,13 @@ function draw(){
   <div class="read hlz" style="--fs:${S.fs}px">${render(d.md,W,Dy)}</div>
   <div class="nav"><button id="pv" ${Dy==0&&W==0?'disabled':''}>← Anterior</button><button class="go${done?' undo':''}" id="mk">${done?'✓ Estudado (desfazer)':'Marcar como estudado'}</button><button id="nx">Próximo →</button></div>
   <p class="hint">Selecione um trecho para grifar · deslize para os lados para mudar de dia · toque numa referência bíblica para ler o versículo · respostas e grifos ficam salvos só neste aparelho.</p>`;applyAll($('app'));fitAll();
+}
+function renderProf(){
+  const w=D.weeks[W];
+  $('app').innerHTML=`<div class="meta"><span class="chip">🎓 Professor · Lição ${w.n}</span><span class="chip">≈ ${Math.max(1,Math.round(w.prof.split(/\s+/).length/170))} min de leitura</span></div>
+  <h2>Comentários para o professor</h2>
+  <div class="read hlz" style="--fs:${S.fs}px">${render(w.prof,W,8)}</div>
+  <div class="nav"><button id="pv">← Anterior</button><button id="nx" ${W==D.weeks.length-1?'disabled':''}>Próxima lição →</button></div>`;applyAll($('app'));fitAll();
 }
 function addDay(s,i,long){const x=pd(s);x.setDate(x.getDate()+i);return long?x.toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):x.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
 function go(w,d){hideTool();VIEW='day';W=w;Dy=d;draw();scrollTo({top:0,behavior:'smooth'})}
@@ -373,7 +381,8 @@ async function loadLesson(){
   if(!a){ // primeira vez: busca na rede
     try{const r=await fetchT(LURL,15000,{cache:'no-cache'});if(r.ok){const cp=r.clone();a=await r.json();if(c)try{await c.put(LURL,cp)}catch(e){}idb.set('lesson:main',a)}}catch(e){}
   }
-  const d=b&&(!a||b.id>=a.id)?b:a;if(!d)throw 0;return d;
+  let d=b&&(!a||b.id>=a.id)?b:a;
+  if(d===b&&a&&a.id==b.id&&b.weeks[0].prof===undefined&&a.weeks[0].prof!==undefined)d=a;if(!d)throw 0;return d;
 }
 async function refreshLesson(force){ // em segundo plano: guarda a versão mais nova do arquivo da lição
   if(!navigator.onLine)return false;
@@ -456,7 +465,7 @@ async function fetchQuarter(id,info){
     const p=id+'/'+String(n).padStart(2,'0')+'/';let wi;
     try{wi=await ghText(p+'info.yml')}catch(e){return null}
     const days=await Promise.all([1,2,3,4,5,6,7].map(i=>ghText(p+'0'+i+'.md').then(r=>parseDay(r,i==1))));
-    return{n,title:yv(wi,'title'),start:yv(wi,'start_date'),end:yv(wi,'end_date'),reads:days[0].reads,days:days.map(x=>({t:x.t,md:x.md}))};
+    return{n,title:yv(wi,'title'),start:yv(wi,'start_date'),end:yv(wi,'end_date'),reads:days[0].reads,days:days.map(x=>({t:x.t,md:x.md})),prof:await ghText(p+'teacher-comments.md').then(r=>parseDay(r).md.replace(/&amp;/g,'&')).catch(()=>'')};
   }));
   const weeks=ws.filter(Boolean);if(weeks.length<4)throw 0;
   return{id,title:yv(info,'title'),human:yv(info,'human_date'),weeks};
@@ -485,7 +494,7 @@ async function autoSync(force){
   try{
     const f=await findQuarter();if(!f)return false;
     const id=f[0],last=+localStorage.getItem('ess:sync:'+id)||0;
-    if(!force&&D&&D.id==id&&Date.now()-last<2592e5)return false;
+    if(!force&&D&&D.id==id&&D.weeks[0].prof!==undefined&&Date.now()-last<2592e5)return false;
     const nd=await fetchQuarter(id,f[1]);
     try{const c=await caches.open('ess-licoes-v1');await c.put(SK,new Response(JSON.stringify(nd),{headers:{'Content-Type':'application/json'}}))}catch(e){}
     idb.set('lesson:sync',nd);
@@ -541,7 +550,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList&&e
 (()=>{let x0,y0,t0,ok=false;
   const BLOCK='textarea,input,select,audio,iframe,.tabs,#sheet,#menu,#tool,.rk,table,pre';
   addEventListener('touchstart',e=>{
-    ok=false;if(e.touches.length!=1||VIEW!='day'||Dy==7||!D)return;
+    ok=false;if(e.touches.length!=1||VIEW!='day'||Dy>=7||!D)return;
     if(e.target.closest&&e.target.closest(BLOCK))return;
     const s=getSelection();if(s&&!s.isCollapsed)return;
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();ok=true},{passive:true});
