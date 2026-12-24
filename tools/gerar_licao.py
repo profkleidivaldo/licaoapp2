@@ -33,7 +33,12 @@ for n in range(1, 14):
             r = re.search(r'###\s*Leituras da semana\s*\n(.*)', body)
             if r: reads, body = r.group(1).strip(), body[:r.start()].strip()
         days.append({'t': t, 'md': body})
-    weeks.append({'n': n, 'title': wi['title'], 'start': wi['start_date'], 'end': wi['end_date'], 'reads': reads, 'days': days})
+    tc, prof = f'{d}/teacher-comments.md', ''
+    if os.path.exists(tc):
+        raw = open(tc, encoding='utf8').read()
+        prof = re.sub(r'\A---\n.*?\n---\n', '', raw, flags=re.S)
+        prof = re.sub(r'<[^>]+>', '', prof).replace('&amp;', '&').strip()
+    weeks.append({'prof': prof, 'n': n, 'title': wi['title'], 'start': wi['start_date'], 'end': wi['end_date'], 'reads': reads, 'days': days})
 out = {'id': os.path.basename(Q), 'title': info['title'], 'human': info['human_date'], 'weeks': weeks}
 os.makedirs('data', exist_ok=True)
 json.dump(out, open('data/licao.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
