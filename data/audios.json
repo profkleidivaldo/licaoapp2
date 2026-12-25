@@ -156,5 +156,19 @@
     "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2026/4Tri/audios/L13-7SEX.mp3"
    ]
   }
+ },
+ "2027-01": {
+  "1": {
+   "page": "https://mais.cpb.com.br/audio/licao-1-interpretando-as-profecias-apocalipticas-1o-trimestre-2027/",
+   "files": [
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-1SAB.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-2DOM.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-3SEG.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-4TER.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-5QUA.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-5QUI.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-7SEX.mp3"
+   ]
+  }
  }
 }
