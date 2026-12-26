@@ -2098,5 +2098,89 @@
    "a": 1,
    "e": "Veja o estudo de sexta‑feira, que menciona o evento de 1798 como cumprimento da profecia."
   }
+ ],
+ "2027-01-06": [
+  {
+   "h": "Sábado · O Dia da Expiação escatológico",
+   "q": "Qual passagem bíblica foi indicada para memorizar na lição de sábado?",
+   "o": [
+    "Hebreus 9:23",
+    "Daniel 8:14",
+    "Levítico 16:30",
+    "Êxodo 25:8"
+   ],
+   "a": 0,
+   "e": "Veja o estudo de sábado: o verso para memorizar é Hebreus 9:23."
+  },
+  {
+   "h": "Domingo · O santuário terrestre e o celestial",
+   "q": "Qual é a principal semelhança entre o santuário terrestre e o celestial segundo o estudo de domingo?",
+   "o": [
+    "Ambos são usados apenas pelos sacerdotes israelitas",
+    "Ambos permanecem inalterados ao longo da história",
+    "Ambos são construídos com pedras preciosas",
+    "Ambos servem como morada de Deus e ponto de encontro com Seus servos"
+   ],
+   "a": 3,
+   "e": "Veja o estudo de domingo que destaca as funções paralelas dos dois santuários."
+  },
+  {
+   "h": "Segunda · Serviços diários",
+   "q": "Qual das alternativas NÃO descreve a tarefa fundamental do sacerdote no tabernáculo?",
+   "o": [
+    "Oferecer sacrifícios diários pelo povo",
+    "Transferir simbolicamente o pecado ao animal sacrificial",
+    "Ensinar a Lei aos israelitas",
+    "Representar o povo diante de Deus"
+   ],
+   "a": 2,
+   "e": "Veja o estudo de segunda que enfatiza o sacrifício diário como função central."
+  },
+  {
+   "h": "Terça · O Dia da Expiação – parte 1",
+   "q": "O Dia da Expiação purificava apenas o santuário terrestre, não o povo de Israel.",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 1,
+   "e": "Veja o estudo de terça que afirma que tanto o santuário quanto o povo eram purificados."
+  },
+  {
+   "h": "Quarta · O Dia da Expiação – parte 2",
+   "q": "Como o anúncio de Daniel 8:14 sobre a purificação do santuário se relaciona com a esperança de um futuro livre de pecado?",
+   "o": [
+    "Indica que o juízo final ocorrerá antes da purificação celestial",
+    "Significa que o santuário terrestre será reconstruído em Jerusalém",
+    "Ele indica que, ao final dos 2.300 dias, o céu será purificado, preparando o caminho para a restauração total da criação",
+    "Mostra que os sacrifícios de animais continuarão eternamente"
+   ],
+   "a": 2,
+   "e": "Veja o estudo de quarta que liga a purificação celestial à restauração final."
+  },
+  {
+   "h": "Quinta · O significado do Dia da Expiação escatológico",
+   "q": "Qual conexão o estudo de quinta faz entre o bode enviado a Azazel e o destino de Satanás no milênio?",
+   "o": [
+    "Ambos representam a vitória de Israel sobre seus inimigos",
+    "Ambos apontam para a continuação do sistema sacrificial terrestre",
+    "Ambos simbolizam a remoção definitiva do pecado do céu durante o milênio",
+    "Ambos indicam que o bode será usado como sacrifício final"
+   ],
+   "a": 2,
+   "e": "Veja o estudo de quinta que relaciona o bode para Azazel ao futuro destino de Satanás."
+  },
+  {
+   "h": "Sexta · Estudo adicional",
+   "q": "Em que local e ocasião Cristo iniciou seu ministério sacerdotal no santuário celestial?",
+   "o": [
+    "Após a ascensão, no período das 70 semanas descrito em Daniel 9:24",
+    "Na primeira ceia da igreja, em Antioquia",
+    "Durante a crucificação, no Monte Calvário",
+    "No templo de Jerusalém, antes da destruição"
+   ],
+   "a": 0,
+   "e": "Veja o estudo de sábado que indica a inauguração após a ascensão, conforme Daniel 9:24."
+  }
  ]
 }
