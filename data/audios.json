@@ -169,6 +169,18 @@
     "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-5QUI.mp3",
     "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L01-7SEX.mp3"
    ]
+  },
+  "2": {
+   "page": "https://mais.cpb.com.br/audio/licao-2-daniel-2-e-7-o-abc-das-profecias-apocalipticas-1o-trimestre-2027/",
+   "files": [
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L02-1SAB.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L02-2DOM.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L02-3SEG.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L02-4TER.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L02-5QUA.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L02-6QUI.mp3",
+    "https://storage.googleapis.com/data.cpb.com.br/escola-sabatina/2027/1Tri/audios/L02-7SEX.mp3"
+   ]
   }
  }
 }
